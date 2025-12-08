@@ -1,97 +1,276 @@
-Este es un nuevo proyecto [**React Native**](https://reactnative.dev), iniciado con [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Chofer App Fixed
 
-# Primeros pasos
+Una aplicación móvil de React Native diseñada para gestionar viajes, rutas y actividades de conductores. La app proporciona un sistema completo de seguimiento de viajes, escaneo de códigos QR, mapas interactivos y perfiles de usuario.
 
-> **Nota**: Asegúrate de haber completado la guía [Configura tu entorno](https://reactnative.dev/docs/set-up-your-environment) antes de continuar.
+## Características Principales
 
-## Paso 1: Inicia Metro
+- **Autenticación de Usuario**: Sistema de login seguro para conductores
+- **Panel de Control**: Vista dashboard con información de viajes del día
+- **Gestión de Viajes**: Visualización de viajes activos, completados e histórico
+- **Rutas**: Planificación y visualización de rutas de viaje
+- **Mapas Interactivos**: Integración de mapas para seguimiento de ubicación
+- **Escaneo de Códigos QR**: Funcionalidad de lectura de códigos QR
+- **Perfil de Usuario**: Gestión de información personal del conductor
+- **Historial**: Registro completo de viajes pasados
+- **Notificaciones**: Sistema de notificaciones en tiempo real
 
-Primero, deberás ejecutar **Metro**, la herramienta de compilación de JavaScript para React Native.
+##  Requisitos Previos
 
-Para iniciar el servidor de desarrollo de Metro, ejecuta el siguiente comando desde la raíz de tu proyecto React Native:
+- **Node.js** >= 20
+- **React Native CLI**
+- **Android Studio** (para desarrollo Android)
+- **Xcode** (para desarrollo iOS)
+- **npm** o **yarn**
 
-```sh
-# Usando npm
-npm start
+##  Tecnologías Utilizadas
 
-# O usando Yarn
-yarn start
+### Frontend
+- **React** 19.1.1
+- **React Native** 0.82.1
+- **TypeScript** 5.8.3
+
+### Navegación
+- **@react-navigation/native** 7.1.22
+- **@react-navigation/native-stack** 7.8.2
+
+### Mapas y Cámara
+- **react-native-maps** 1.26.19
+- **react-native-vision-camera** 4.7.3
+
+### Herramientas
+- **Axios** 1.13.2 (para peticiones HTTP)
+- **Jest** 29.6.3 (para testing)
+- **ESLint** 8.19.0 (linting)
+- **Prettier** 2.8.8 (formato de código)
+
+##  Estructura del Proyecto
+
+```
+choferAppFixed/
+├── src/
+│   ├── components/          # Componentes reutilizables
+│   │   ├── Loading.tsx
+│   │   └── TicketCard.tsx
+│   ├── config/             # Configuraciones
+│   │   └── env.ts
+│   ├── constants/          # Constantes de la app
+│   │   ├── colors.ts
+│   │   └── styles.ts
+│   ├── context/            # Context API
+│   │   ├── AuthContext.tsx
+│   │   └── NotificationContext.tsx
+│   ├── navigation/         # Configuración de navegación
+│   │   ├── AppNavigator.tsx
+│   │   └── types.ts
+│   ├── screens/            # Pantallas de la app
+│   │   ├── HomeScreen.tsx
+│   │   ├── LoginScreen.tsx
+│   │   ├── MapScreen.tsx
+│   │   ├── ProfileScreen.tsx
+│   │   ├── RoutesScreen.tsx
+│   │   ├── ScannerScreen.tsx
+│   │   ├── TripDetailScreen.tsx
+│   │   ├── TripsScreen.tsx
+│   │   └── HistoriryScreen.tsx
+│   └── services/           # Servicios API
+│       ├── api.ts
+│       ├── auth.service.ts
+│       ├── history.service.ts
+│       ├── routes.service.ts
+│       └── trips.service.ts
+├── android/                # Código nativo Android
+├── ios/                    # Código nativo iOS
+├── __tests__/             # Tests
+├── App.tsx                # Componente raíz
+├── app.json              # Configuración de la app
+├── package.json          # Dependencias del proyecto
+├── tsconfig.json         # Configuración de TypeScript
+└── jest.config.js        # Configuración de Jest
 ```
 
-## Paso 2: Compila y ejecuta tu app
+##  Instalación
 
-Con Metro ejecutándose, abre una nueva ventana/panel de terminal desde la raíz de tu proyecto React Native y usa uno de los siguientes comandos para compilar y ejecutar tu app de Android o iOS:
+### 1. Clonar el repositorio
 
-### Android
+```bash
+git clone https://github.com/elvis0007/proyect_Movil.git
+cd choferAppFixed
+```
 
-```sh
-# Usando npm
+### 2. Instalar dependencias
+
+```bash
+npm install
+# o
+yarn install
+```
+
+### 3. Configurar variables de entorno
+
+Crea un archivo `.env` en la raíz del proyecto con las siguientes variables:
+
+```env
+API_BASE_URL=<URL_DE_TU_API>
+API_TIMEOUT=10000
+```
+
+##  Ejecutar la Aplicación
+
+### Para Android
+
+```bash
 npm run android
-
-# O usando Yarn
-yarn android
+# o
+react-native run-android
 ```
 
-### iOS
+### Para iOS
 
-Para iOS, recuerda instalar las dependencias de CocoaPods (esto solo debe ejecutarse en el primer clon o después de actualizar las dependencias nativas).
-
-La primera vez que crees un proyecto nuevo, ejecuta el empaquetador de Ruby para instalar CocoaPods:
-
-```sh
-bundle install
-```
-
-Luego, y cada vez que actualices tus dependencias nativas, ejecuta:
-
-```sh
-bundle exec pod install
-```
-
-Para más información, visita la [Guía de inicio de CocoaPods](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Usando npm
+```bash
 npm run ios
-
-# O usando Yarn
-yarn ios
+# o
+react-native run-ios
 ```
 
-Si todo está configurado correctamente, deberías ver tu nueva aplicación ejecutándose en el emulador de Android, el simulador de iOS o en tu dispositivo conectado.
+### Iniciar Metro Bundler
 
-Esta es una forma de ejecutar tu aplicación; también puedes compilarla directamente desde Android Studio o Xcode.
+```bash
+npm start
+# o
+react-native start
+```
 
-## Paso 3: Modifica tu aplicación
+## Pantallas Disponibles
 
-Ahora que has ejecutado la aplicación correctamente, ¡hagamos los cambios!
+| Pantalla | Descripción |
+|----------|-------------|
+| **Login** | Autenticación del conductor con credenciales |
+| **Home** | Dashboard con información de viajes del día |
+| **Trips** | Lista completa de viajes |
+| **Trip Detail** | Detalles específicos de un viaje |
+| **Routes** | Visualización de rutas disponibles |
+| **Map** | Mapa interactivo de ubicación |
+| **Scanner** | Escaneo de códigos QR |
+| **History** | Historial de viajes completados |
+| **Profile** | Información y configuración del perfil |
 
-Abre `App.tsx` en tu editor de texto preferido y realiza los cambios necesarios. Al guardar, tu app se actualizará automáticamente y reflejará estos cambios. Esto funciona con [Actualización rápida](https://reactnative.dev/docs/fast-refresh).
+##  Testing
 
-Para forzar la recarga, por ejemplo, para restablecer el estado de tu app, puedes realizar una recarga completa:
+Ejecutar tests unitarios:
 
-- **Android**: Pulsa la tecla <kbd>R</kbd> dos veces o selecciona **"Recargar"** en el **Menú del desarrollador**, al que se accede mediante <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) o <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
+```bash
+npm test
+```
 
-- **iOS**: Pulsa <kbd>R</kbd> en el simulador de iOS.
+Ejecutar linting:
 
-## ¡Enhorabuena! :tada:
+```bash
+npm run lint
+```
 
-Has ejecutado y modificado correctamente tu aplicación React Native. :partying_face:
+##  Servicios API
 
-### ¿Y ahora qué?
+### AuthService
+- Login de usuario
+- Logout
+- Validación de sesión
 
-- Si quieres añadir este nuevo código React Native a una aplicación existente, consulta la [Guía de integración](https://reactnative.dev/docs/integration-with-existing-apps).
-- Si quieres saber más sobre React Native, consulta la [documentación](https://reactnative.dev/docs/getting-started).
+### TripsService
+- Obtener viajes del día
+- Obtener lista de viajes
+- Obtener detalles de viaje
+- Actualizar estado de viaje
 
-# Solución de problemas
+### RoutesService
+- Obtener rutas disponibles
+- Obtener detalles de ruta
 
-Si tienes problemas para que los pasos anteriores funcionen, consulta la página [Solución de problemas](https://reactnative.dev/docs/troubleshooting).
+### HistoryService
+- Obtener historial de viajes
+- Filtrado de viajes por fecha
 
-# Más información
+##  Contextos Utilizados
 
-Para obtener más información sobre React Native, consulta los siguientes recursos:
+### AuthContext
+Gestiona el estado de autenticación y datos del usuario conductor
 
-- [Sitio web de React Native](https://reactnative.dev) - Más información sobre React Native. - [Introducción](https://reactnative.dev/docs/environment-setup): una **descripción general** de React Native y cómo configurar tu entorno.
-- [Aprende los conceptos básicos](https://reactnative.dev/docs/getting-started): una **visita guiada** a los **conceptos básicos** de React Native.
-- [Blog](https://reactnative.dev/blog): lee las últimas publicaciones oficiales del **Blog** de React Native.
-- [`@facebook/react-native`](https://github.com/facebook/react-native): el **repositorio** de código abierto de GitHub para React Native.
+```typescript
+{
+  driver: DriverData
+  login: (email, password) => Promise
+  logout: () => void
+  isLoading: boolean
+}
+```
+
+### NotificationContext
+Gestiona notificaciones en tiempo real de la aplicación
+
+## 🎨 Diseño y Estilos
+
+Los estilos están centralizados en `src/constants/colors.ts` y `src/constants/styles.ts` para mantener consistencia visual en toda la aplicación.
+
+### Colores Principales
+- **Primary**: Color principal de la app
+- **Secondary**: Color secundario
+- **White**: Blanco para fondos
+- **Gray**: Grises para textos secundarios
+
+##  Notas Importantes
+
+- La aplicación requiere permisos de localización para las funcionalidades de mapas
+- La cámara necesita permiso para funcionar con el escáner QR
+- Se debe configurar correctamente la URL base de la API antes de ejecutar la app
+
+##  Troubleshooting
+
+### El app no inicia
+```bash
+npm install
+cd android
+./gradlew clean
+cd ..
+npm run android
+```
+
+### Problemas con Metro Bundler
+```bash
+npm start -- --reset-cache
+```
+
+### Errores de TypeScript
+```bash
+npm run lint
+```
+
+##  Desarrollo
+
+### Crear un nuevo componente
+
+1. Crear archivo en `src/components/`
+2. Implementar con TypeScript
+3. Exportar desde `src/components/index.ts`
+
+### Crear una nueva pantalla
+
+1. Crear archivo en `src/screens/`
+2. Agregar ruta en `AppNavigator.tsx`
+3. Actualizar tipos en `navigation/types.ts`
+
+### Agregar un nuevo servicio
+
+1. Crear archivo en `src/services/`
+2. Implementar con axios
+3. Usar desde las pantallas o contextos
+
+##  Soporte
+
+Para reportar problemas o sugerencias, contacta al equipo de desarrollo.
+
+##  Licencia
+
+Este proyecto es propietario. Todos los derechos reservados.
+
+---
+
+**Última actualización:** Diciembre 2025
